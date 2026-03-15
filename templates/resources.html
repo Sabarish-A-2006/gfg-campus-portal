@@ -1,0 +1,109 @@
+{% extends "base.html" %} {% block title %}Resources - GFG Campus Portal{%
+endblock %} {% block page_title %}Coding Resources{% endblock %} {% block
+content %}
+<div class="max-w-6xl">
+  <p class="text-gray-400 mb-8">
+    Curated learning resources to master Data Structures, Algorithms, and
+    Competitive Programming
+  </p>
+
+  <!-- Resources Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {% for resource in resources %}
+    <a
+      href="{{ resource.link }}"
+      target="_blank"
+      class="bg-gray-800 rounded-xl p-8 border border-gray-700 hover:border-green-400 transition transform hover:scale-105 group"
+    >
+      <div class="flex items-start justify-between mb-4">
+        <span class="text-5xl">{{ resource.icon }}</span>
+        <i
+          class="fas fa-external-link-alt text-gray-500 group-hover:text-green-400 transition"
+        ></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3">{{ resource.title }}</h3>
+      <p class="text-gray-400 mb-6">{{ resource.description }}</p>
+      <button
+        class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition"
+      >
+        Learn More →
+      </button>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Additional Resources Section -->
+  <div class="mt-16 bg-gray-800 rounded-xl p-8 border border-gray-700">
+    <h3 class="text-2xl font-bold mb-6">Recommended Learning Path</h3>
+    <div class="space-y-4">
+      <div
+        class="flex items-center p-4 bg-gray-700 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+      >
+        <div
+          class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mr-4"
+        >
+          <i class="fas fa-1 text-green-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <p class="font-semibold">Basics of Programming</p>
+          <p class="text-sm text-gray-400">
+            Learn variables, loops, and conditionals
+          </p>
+        </div>
+        <i class="fas fa-arrow-right text-gray-400"></i>
+      </div>
+
+      <div
+        class="flex items-center p-4 bg-gray-700 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+      >
+        <div
+          class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4"
+        >
+          <i class="fas fa-2 text-blue-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <p class="font-semibold">Data Structures</p>
+          <p class="text-sm text-gray-400">
+            Arrays, Linked Lists, Stacks, Queues, Trees
+          </p>
+        </div>
+        <i class="fas fa-arrow-right text-gray-400"></i>
+      </div>
+
+      <div
+        class="flex items-center p-4 bg-gray-700 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+      >
+        <div
+          class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mr-4"
+        >
+          <i class="fas fa-3 text-purple-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <p class="font-semibold">Algorithms</p>
+          <p class="text-sm text-gray-400">
+            Sorting, Searching, Dynamic Programming, Graphs
+          </p>
+        </div>
+        <i class="fas fa-arrow-right text-gray-400"></i>
+      </div>
+
+      <div
+        class="flex items-center p-4 bg-gray-700 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+      >
+        <div
+          class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center mr-4"
+        >
+          <i class="fas fa-4 text-pink-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <p class="font-semibold">Interview Preparation</p>
+          <p class="text-sm text-gray-400">
+            System design, behavioral questions, mock interviews
+          </p>
+        </div>
+        <i class="fas fa-arrow-right text-gray-400"></i>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

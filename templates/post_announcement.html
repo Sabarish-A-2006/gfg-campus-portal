@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block title %}Post Announcement - GFG Campus
+Portal{% endblock %} {% block page_title %}Post Announcement{% endblock %} {%
+block content %}
+<div class="max-w-2xl">
+  <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+    <form method="POST" class="space-y-6">
+      <div>
+        <label for="title" class="block text-sm font-medium mb-2"
+          >Announcement Title</label
+        >
+        <input
+          type="text"
+          id="title"
+          name="title"
+          required
+          class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-green-400 transition"
+          placeholder="e.g., New Problem of the Week Released"
+        />
+      </div>
+
+      <div>
+        <label for="message" class="block text-sm font-medium mb-2"
+          >Announcement Message</label
+        >
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows="10"
+          class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-green-400 transition"
+          placeholder="Write your announcement here..."
+        ></textarea>
+        <p class="text-xs text-gray-400 mt-2">Markdown is supported</p>
+      </div>
+
+      <div class="flex gap-4">
+        <button
+          type="submit"
+          class="px-8 py-3 bg-gradient-to-r from-green-400 to-blue-500 text-gray-900 font-bold rounded-lg hover:shadow-lg hover:shadow-green-500/50 transition"
+        >
+          Post Announcement
+        </button>
+        <a
+          href="{{ url_for('admin.dashboard') }}"
+          class="px-8 py-3 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition"
+        >
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

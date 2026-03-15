@@ -1,0 +1,209 @@
+{% extends "base.html" %} {% block title %}Student Dashboard - GFG Campus
+Portal{% endblock %} {% block page_title %}Student Dashboard{% endblock %} {%
+block content %}
+<div class="max-w-7xl">
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-green-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Problems Solved</p>
+      <p class="text-4xl font-bold text-green-400">
+        {{ user.problems_solved }}
+      </p>
+      <p class="text-xs text-gray-500 mt-2">+5 this week</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-blue-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Total Points</p>
+      <p class="text-4xl font-bold text-blue-400">{{ user.points }}</p>
+      <p class="text-xs text-gray-500 mt-2">Earned this month</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-purple-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Coding Streak</p>
+      <p class="text-4xl font-bold text-purple-400">{{ user.coding_streak }}</p>
+      <p class="text-xs text-gray-500 mt-2">Days in a row</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-pink-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Campus Rank</p>
+      <p class="text-4xl font-bold text-pink-400">#1</p>
+      <p class="text-xs text-gray-500 mt-2">Keep solving!</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-yellow-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Events Attended</p>
+      <p class="text-4xl font-bold text-yellow-400">0</p>
+      <p class="text-xs text-gray-500 mt-2">this month</p>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left Column -->
+    <div class="lg:col-span-2 space-y-8">
+      <!-- Problem of the Day -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-2xl font-bold mb-6 flex items-center">
+          <i class="fas fa-star text-yellow-400 mr-3"></i>
+          Problem of the Day
+        </h3>
+        <div class="bg-gray-700 rounded-lg p-6 mb-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h4 class="text-xl font-bold"></h4>
+
+              <p class="text-sm text-gray-400">ON GEEKSFORGEEKS</p>
+            </div>
+            <span
+              class="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-sm font-semibold"
+            ></span>
+          </div>
+          <p class="text-gray-300 mb-4"></p>
+          <a
+            href="https://www.geeksforgeeks.org/problem-of-the-day"
+            target="_blank"
+            class="inline-flex items-center px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg transition"
+          >
+            Solve on GeeksforGeeks <i class="fas fa-external-link-alt ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Announcements Section -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-2xl font-bold mb-6 flex items-center">
+          <i class="fas fa-bullhorn text-blue-400 mr-3"></i>
+          Latest Announcements
+        </h3>
+        <div class="space-y-4">
+          {% for announcement in announcements %}
+          <div class="bg-gray-700 rounded-lg p-4 border-l-4 border-blue-400">
+            <p class="font-semibold text-white">{{ announcement.title }}</p>
+            <p class="text-gray-300 text-sm mt-2">{{ announcement.message }}</p>
+            <p class="text-xs text-gray-500 mt-3">
+              Posted by {{ announcement.name }}
+            </p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="space-y-8">
+      <!-- Top Coders Widget -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 flex items-center">
+          <i class="fas fa-crown text-purple-400 mr-2"></i>
+          Top Campus Coders
+        </h3>
+        <div class="space-y-4">
+          {% for idx, coder in leaderboard|enumerate %}
+          <div
+            class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition"
+          >
+            <div class="flex items-center flex-1">
+              <span class="text-lg font-bold text-purple-400 mr-3"
+                >{{ idx + 1 }}</span
+              >
+              <div class="flex-1">
+                <p class="font-semibold">{{ coder.name }}</p>
+                <p class="text-xs text-gray-400">
+                  {{ coder.problems_solved }} problems
+                </p>
+              </div>
+            </div>
+            <span class="font-bold text-green-400">{{ coder.points }}pts</span>
+          </div>
+          {% endfor %}
+        </div>
+        <a
+          href="{{ url_for('student.leaderboard') }}"
+          class="w-full mt-6 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-center transition"
+        >
+          View Full Leaderboard
+        </a>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 flex items-center">
+          <i class="fas fa-calendar text-green-400 mr-2"></i>
+          Upcoming Events
+        </h3>
+        <div class="space-y-4">
+          {% for event in upcoming_events %}
+          <div class="p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">
+            <p class="font-semibold">{{ event.title }}</p>
+            <p class="text-xs text-gray-400 mt-1">📅 {{ event.event_date }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <a
+          href="{{ url_for('student.events') }}"
+          class="w-full mt-6 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-center transition"
+        >
+          View All Events
+        </a>
+      </div>
+
+      <!-- Progress Tracker 
+            <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-tasks text-blue-400 mr-2"></i>
+                    Progress Tracker
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="text-sm">Arrays</p>
+                            <p class="text-xs text-green-400">0%</p>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-green-400 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="text-sm">Linked Lists</p>
+                            <p class="text-xs text-blue-400">0%</p>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-blue-400 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="text-sm">Trees</p>
+                            <p class="text-xs text-purple-400">0%</p>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-purple-400 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <p class="text-sm">Graphs</p>
+                            <p class="text-xs text-pink-400">0%</p>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-pink-400 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+    </div>
+  </div>
+</div>
+
+{% endblock %}

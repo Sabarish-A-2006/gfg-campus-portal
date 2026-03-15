@@ -1,0 +1,306 @@
+{% extends "base.html" %} {% block title %}Admin Dashboard - GFG Campus Portal{%
+endblock %} {% block page_title %}Admin Dashboard{% endblock %} {% block content
+%}
+<div class="max-w-7xl">
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-blue-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Total Events</p>
+      <p class="text-4xl font-bold text-blue-400">{{ events|length }}</p>
+      <p class="text-xs text-gray-500 mt-2">Active events managed</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-green-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Total Students</p>
+      <p class="text-4xl font-bold text-green-400">{{ total_students }}</p>
+      <p class="text-xs text-gray-500 mt-2">Registered students</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-purple-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Announcements</p>
+      <p class="text-4xl font-bold text-purple-400">
+        {{ announcements|length }}
+      </p>
+      <p class="text-xs text-gray-500 mt-2">Posted this month</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-pink-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Upcoming Events</p>
+      <p class="text-4xl font-bold text-pink-400">
+        {{ upcoming_events|length }}
+      </p>
+      <p class="text-xs text-gray-500 mt-2">Scheduled ahead</p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-yellow-400 transition"
+    >
+      <p class="text-gray-400 mb-2">Top Student</p>
+      <p class="text-4xl font-bold text-yellow-400">
+        {{ leaderboard[0].points if leaderboard else 0 }}
+      </p>
+      <p class="text-xs text-gray-500 mt-2">Highest points</p>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <a
+      href="{{ url_for('admin.create_event') }}"
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-green-400 transition cursor-pointer"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold mb-2">Create Event</h3>
+          <p class="text-gray-400 text-sm">Organize workshops & competitions</p>
+        </div>
+        <i class="fas fa-plus-circle text-green-400 text-3xl"></i>
+      </div>
+    </a>
+
+    <a
+      href="{{ url_for('admin.post_announcement') }}"
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-blue-400 transition cursor-pointer"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold mb-2">Post Announcement</h3>
+          <p class="text-gray-400 text-sm">Share important updates</p>
+        </div>
+        <i class="fas fa-bullhorn text-blue-400 text-3xl"></i>
+      </div>
+    </a>
+
+    <a
+      href="{{ url_for('admin.leaderboard') }}"
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-purple-400 transition cursor-pointer"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold mb-2">View Leaderboard</h3>
+          <p class="text-gray-400 text-sm">Monitor student progress</p>
+        </div>
+        <i class="fas fa-trophy text-purple-400 text-3xl"></i>
+      </div>
+    </a>
+
+    <a
+      href="{{ url_for('admin.manage_users') }}"
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-pink-400 transition cursor-pointer"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold mb-2">Manage Users</h3>
+          <p class="text-gray-400 text-sm">User administration</p>
+        </div>
+        <i class="fas fa-users text-pink-400 text-3xl"></i>
+      </div>
+    </a>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left Column -->
+    <div class="lg:col-span-2 space-y-8">
+      <!-- Recent Events Management -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-2xl font-bold mb-6 flex items-center">
+          <i class="fas fa-calendar-alt text-blue-400 mr-3"></i>
+          Recent Events
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-gray-700">
+                <th class="px-6 py-4 text-left text-gray-400">Event Name</th>
+                <th class="px-6 py-4 text-left text-gray-400">Date</th>
+                <th class="px-6 py-4 text-left text-gray-400">Location</th>
+                <th class="px-6 py-4 text-left text-gray-400">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for event in recent_events %}
+              <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+                <td class="px-6 py-4 font-semibold">{{ event.title }}</td>
+                <td class="px-6 py-4 text-gray-400">
+                  {{ event.event_date.strftime('%Y-%m-%d') }}
+                </td>
+                <td class="px-6 py-4 text-gray-400">{{ event.location }}</td>
+                <td class="px-6 py-4">
+                  <div class="flex gap-2">
+                    <a
+                      href="{{ url_for('admin.edit_event', event_id=event.id) }}"
+                      class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded hover:bg-blue-500/30 transition"
+                    >
+                      <i class="fas fa-edit"></i>
+                    </a>
+                    <a
+                      href="{{ url_for('admin.event_registrations', event_id=event.id) }}"
+                      class="px-3 py-1 bg-green-500/20 text-green-400 rounded hover:bg-green-500/30 transition"
+                    >
+                      <i class="fas fa-users"></i>
+                    </a>
+                    <form
+                      method="POST"
+                      action="{{ url_for('admin.delete_event', event_id=event.id) }}"
+                      style="display: inline"
+                    >
+                      <button
+                        type="submit"
+                        onclick="return confirm('Delete this event?');"
+                        class="px-3 py-1 bg-red-500/20 text-red-400 rounded hover:bg-red-500/30 transition"
+                      >
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a
+          href="{{ url_for('admin.create_event') }}"
+          class="w-full mt-6 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-center transition"
+        >
+          Create New Event
+        </a>
+      </div>
+
+      <!-- Recent Announcements -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-2xl font-bold mb-6 flex items-center">
+          <i class="fas fa-bullhorn text-green-400 mr-3"></i>
+          Recent Announcements
+        </h3>
+        <div class="space-y-4">
+          {% for announcement in announcements[:5] %}
+          <div
+            class="p-4 bg-gray-700 rounded-lg border-l-4 border-green-400 hover:bg-gray-600 transition"
+          >
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-semibold">{{ announcement.title }}</p>
+                <p class="text-sm text-gray-400 mt-1">
+                  {{ announcement.message[:100] }}...
+                </p>
+              </div>
+              <span class="text-xs text-gray-500"
+                >{{ announcement.created_at.strftime('%Y-%m-%d') }}</span
+              >
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <a
+          href="{{ url_for('admin.post_announcement') }}"
+          class="w-full mt-6 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-center transition"
+        >
+          Post New Announcement
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="space-y-8">
+      <!-- Top Performing Students -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 flex items-center">
+          <i class="fas fa-crown text-purple-400 mr-2"></i>
+          Top Students
+        </h3>
+        <div class="space-y-4">
+          {% for idx, student in leaderboard|enumerate %}
+          <div
+            class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition"
+          >
+            <div class="flex items-center flex-1">
+              <span class="text-lg font-bold text-purple-400 mr-3"
+                >#{{ idx + 1 }}</span
+              >
+              <div class="flex-1">
+                <p class="font-semibold">{{ student.name }}</p>
+                <p class="text-xs text-gray-400">
+                  {{ student.problems_solved }} problems
+                </p>
+              </div>
+            </div>
+            <span class="font-bold text-green-400"
+              >{{ student.points }}pts</span
+            >
+          </div>
+          {% endfor %}
+        </div>
+        <a
+          href="{{ url_for('admin.leaderboard') }}"
+          class="w-full mt-6 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-center transition"
+        >
+          View Full Leaderboard
+        </a>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 flex items-center">
+          <i class="fas fa-calendar-check text-blue-400 mr-2"></i>
+          Upcoming Events
+        </h3>
+        <div class="space-y-4">
+          {% for event in upcoming_events %}
+          <div class="p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">
+            <p class="font-semibold">{{ event.title }}</p>
+            <p class="text-xs text-gray-400 mt-1">
+              📅 {{ event.event_date.strftime('%Y-%m-%d') }}
+            </p>
+            <p class="text-xs text-gray-400">📍 {{ event.location }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <a
+          href="{{ url_for('admin.create_event') }}"
+          class="w-full mt-6 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-center transition"
+        >
+          Schedule New Event
+        </a>
+      </div>
+
+      <!-- System Stats -->
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 flex items-center">
+          <i class="fas fa-chart-bar text-yellow-400 mr-2"></i>
+          System Overview
+        </h3>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Total Events Created</span>
+            <span class="font-bold text-blue-400">{{ events|length }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Active Announcements</span>
+            <span class="font-bold text-green-400"
+              >{{ announcements|length }}</span
+            >
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Registered Students</span>
+            <span class="font-bold text-purple-400">{{ total_users }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Events This Month</span>
+            <span class="font-bold text-pink-400">{{ events_this_month }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

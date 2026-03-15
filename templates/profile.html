@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block title %}Profile - GFG Campus Portal{%
+endblock %} {% block page_title %}My Profile{% endblock %} {% block content %}
+<div class="max-w-4xl">
+  <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+    <div class="flex items-center mb-8">
+      <div
+        class="w-20 h-20 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center mr-6"
+      >
+        <i class="fas fa-user text-white text-3xl"></i>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold">{{ user.name }}</h2>
+        <p class="text-gray-400">{{ user.email }}</p>
+        <p class="text-green-400 font-semibold">{{ user.role.title() }}</p>
+      </div>
+    </div>
+
+    <!-- Profile Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-green-400">
+          {{ user.problems_solved or 0 }}
+        </div>
+        <div class="text-gray-400">Problems Solved</div>
+      </div>
+      <div class="bg-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-blue-400">
+          {{ user.points or 0 }}
+        </div>
+        <div class="text-gray-400">Total Points</div>
+      </div>
+      <div class="bg-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-orange-400">
+          {{ user.coding_streak or 0 }}
+        </div>
+        <div class="text-gray-400">Coding Streak</div>
+      </div>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="space-y-6">
+      <h3 class="text-xl font-bold mb-4">Profile Information</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-gray-400 mb-2">Full Name</label>
+          <div class="bg-gray-700 rounded-lg p-3">{{ user.name }}</div>
+        </div>
+        <div>
+          <label class="block text-gray-400 mb-2">Email Address</label>
+          <div class="bg-gray-700 rounded-lg p-3">{{ user.email }}</div>
+        </div>
+        <div>
+          <label class="block text-gray-400 mb-2">Role</label>
+          <div class="bg-gray-700 rounded-lg p-3">{{ user.role.title() }}</div>
+        </div>
+        <div>
+          <label class="block text-gray-400 mb-2">Member Since</label>
+          <div class="bg-gray-700 rounded-lg p-3">
+            {{ user.created_at.strftime('%B %d, %Y') if user.created_at else
+            'N/A' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="mt-8">
+      <h3 class="text-xl font-bold mb-4">Recent Activity</h3>
+      <div class="bg-gray-700 rounded-lg p-6">
+        <div class="text-center text-gray-400">
+          <i class="fas fa-chart-line text-4xl mb-4"></i>
+          <p>Activity tracking coming soon...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

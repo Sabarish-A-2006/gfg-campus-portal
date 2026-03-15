@@ -1,0 +1,169 @@
+{% extends "base.html" %} {% block title %}Home - GeeksforGeeks Campus Club
+Portal{% endblock %} {% block content %}
+<div class="max-w-7xl mx-auto">
+  {% if not session.get('user_id') %}
+  <!-- Landing Page -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen">
+    <div>
+      <h1 class="text-5xl font-bold mb-4 leading-tight">
+        <span
+          class="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent"
+          >Welcome to GFG</span
+        >
+        <span class="text-white"> Campus Club Portal</span>
+      </h1>
+      <p class="text-xl text-gray-400 mb-8">
+        Master Data Structures, Algorithms, and Competitive Programming with
+        fellow campus coders.
+      </p>
+
+      <div class="flex gap-4 mb-8">
+        <a
+          href="{{ url_for('auth.signup') }}"
+          class="px-8 py-3 bg-gradient-to-r from-green-400 to-blue-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-green-500/50 transition"
+        >
+          Get Started
+        </a>
+        <a
+          href="{{ url_for('auth.login') }}"
+          class="px-8 py-3 bg-gray-700 text-white rounded-lg font-semibold hover:bg-gray-600 transition"
+        >
+          Login
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div>
+          <p class="text-4xl font-bold text-green-400">1000+</p>
+          <p class="text-gray-400">Problems</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-blue-400">500+</p>
+          <p class="text-gray-400">Students</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-purple-400">50+</p>
+          <p class="text-gray-400">Events</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+        <div
+          class="aspect-square bg-gradient-to-br from-green-400/20 to-blue-500/20 rounded-lg flex items-center justify-center"
+        >
+          <i class="fas fa-code text-green-400 text-9xl opacity-20"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div
+      class="bg-gray-800 rounded-xl p-8 border border-gray-700 hover:border-green-400 transition"
+    >
+      <div
+        class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center mb-4"
+      >
+        <i class="fas fa-chart-line text-white text-lg"></i>
+      </div>
+      <h3 class="text-xl font-bold mb-2">Track Progress</h3>
+      <p class="text-gray-400">
+        Monitor your coding journey with detailed analytics and progress
+        tracking.
+      </p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-8 border border-gray-700 hover:border-blue-400 transition"
+    >
+      <div
+        class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center mb-4"
+      >
+        <i class="fas fa-users text-white text-lg"></i>
+      </div>
+      <h3 class="text-xl font-bold mb-2">Community</h3>
+      <p class="text-gray-400">
+        Connect with fellow coders, compete on leaderboards, and grow together.
+      </p>
+    </div>
+
+    <div
+      class="bg-gray-800 rounded-xl p-8 border border-gray-700 hover:border-purple-400 transition"
+    >
+      <div
+        class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center mb-4"
+      >
+        <i class="fas fa-calendar text-white text-lg"></i>
+      </div>
+      <h3 class="text-xl font-bold mb-2">Events & Workshops</h3>
+      <p class="text-gray-400">
+        Participate in coding competitions and learn from industry experts.
+      </p>
+    </div>
+  </section>
+  {% else %}
+  <!-- Dashboard Preview -->
+  <h1 class="text-3xl font-bold mb-8">
+    Welcome, {{ session.get('user_name', 'Coder') }}! 🚀
+  </h1>
+
+  {% if session.get('user_role') == 'admin' %}
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-blue-400 transition cursor-pointer"
+      onclick="window.location='{{ url_for('admin.dashboard') }}'"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-400 mb-2">Total Events</p>
+          <p class="text-3xl font-bold text-blue-400">0</p>
+        </div>
+        <i class="fas fa-calendar text-blue-400 text-3xl opacity-50"></i>
+      </div>
+    </div>
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-green-400 transition cursor-pointer"
+      onclick="window.location='{{ url_for('admin.dashboard') }}'"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-400 mb-2">Active Announcements</p>
+          <p class="text-3xl font-bold text-green-400">0</p>
+        </div>
+        <i class="fas fa-bullhorn text-green-400 text-3xl opacity-50"></i>
+      </div>
+    </div>
+    <div
+      class="bg-gray-800 rounded-xl p-6 border border-gray-700 hover:border-purple-400 transition cursor-pointer"
+      onclick="window.location='{{ url_for('admin.leaderboard') }}'"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-400 mb-2">Registered Students</p>
+          <p class="text-3xl font-bold text-purple-400">{{ total_students }}</p>
+        </div>
+        <i class="fas fa-users text-purple-400 text-3xl opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <p class="text-gray-400">
+    <a
+      href="{{ url_for('admin.dashboard') }}"
+      class="text-green-400 hover:text-green-300"
+      >View Admin Dashboard →</a
+    >
+  </p>
+  {% else %}
+  <p class="text-gray-400">
+    <a
+      href="{{ url_for('student.dashboard') }}"
+      class="text-green-400 hover:text-green-300"
+      >Go to Student Dashboard →</a
+    >
+  </p>
+  {% endif %} {% endif %}
+</div>
+{% endblock %}

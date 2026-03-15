@@ -1,0 +1,98 @@
+{% extends "base.html" %} {% block title %}Event Registrations - GFG Campus
+Portal{% endblock %} {% block page_title %}Event Registrations{% endblock %} {%
+block content %}
+<div class="max-w-7xl">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2">{{ event.title }}</h1>
+    <p class="text-gray-400">{{ event.description }}</p>
+    <div class="flex items-center mt-4 text-sm text-gray-400">
+      <span class="mr-4"
+        >📅 {{ event.event_date.strftime('%Y-%m-%d %H:%M') }}</span
+      >
+      <span>📍 {{ event.location }}</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+      <p class="text-gray-400 mb-2">Total Registrations</p>
+      <p class="text-4xl font-bold text-blue-400">
+        {{ registered_users|length }}
+      </p>
+    </div>
+    <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+      <p class="text-gray-400 mb-2">Average Points</p>
+      <p class="text-4xl font-bold text-green-400">
+        {% if registered_users %} {{ (registered_users|sum(attribute='points') /
+        registered_users|length)|round|int }} {% else %} 0 {% endif %}
+      </p>
+    </div>
+    <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+      <p class="text-gray-400 mb-2">Avg Problems Solved</p>
+      <p class="text-4xl font-bold text-purple-400">
+        {% if registered_users %} {{
+        (registered_users|sum(attribute='problems_solved') /
+        registered_users|length)|round|int }} {% else %} 0 {% endif %}
+      </p>
+    </div>
+  </div>
+
+  <!-- Registered Users -->
+  <div class="bg-gray-800 rounded-xl p-8 border border-gray-700">
+    <h3 class="text-2xl font-bold mb-6 flex items-center">
+      <i class="fas fa-users text-blue-400 mr-3"></i>
+      Registered Students
+    </h3>
+
+    {% if registered_users %}
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-gray-700">
+            <th class="px-6 py-4 text-left text-gray-400">Name</th>
+            <th class="px-6 py-4 text-left text-gray-400">Email</th>
+            <th class="px-6 py-4 text-left text-gray-400">Problems Solved</th>
+            <th class="px-6 py-4 text-left text-gray-400">Points</th>
+            <th class="px-6 py-4 text-left text-gray-400">Registered At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in registered_users %}
+          <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+            <td class="px-6 py-4 font-semibold">{{ user.name }}</td>
+            <td class="px-6 py-4 text-gray-400">{{ user.email }}</td>
+            <td class="px-6 py-4 text-blue-400">{{ user.problems_solved }}</td>
+            <td class="px-6 py-4 text-green-400">{{ user.points }}</td>
+            <td class="px-6 py-4 text-gray-400">
+              {{ user.registered_at.strftime('%Y-%m-%d %H:%M') }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-12">
+      <i class="fas fa-users text-gray-600 text-6xl mb-4"></i>
+      <p class="text-gray-400 text-xl">No students registered yet</p>
+      <p class="text-gray-500">
+        Students can register for this event from the events page
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Back Button -->
+  <div class="mt-8">
+    <a
+      href="{{ url_for('admin.dashboard') }}"
+      class="inline-flex items-center px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition"
+    >
+      <i class="fas fa-arrow-left mr-2"></i>
+      Back to Dashboard
+    </a>
+  </div>
+</div>
+{% endblock %}
